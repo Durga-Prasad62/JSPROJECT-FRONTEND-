@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieExpress | Food Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff8c00;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .location-selector {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .location-selector:hover {
+            background-color: #fff5e6;
+        }
+
+        .location-selector i {
+            color: #ff8c00;
+            margin-right: 10px;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            margin-right: 15px;
+        }
+
+        .deliver-to {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .current-location {
+            font-weight: 500;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ff8c00;
+            background-color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link i {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .nav-link:hover {
+            color: #ff8c00;
+        }
+
+        .cart-count {
+            background-color: #ff8c00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .nav-link:last-child {
+            position: relative;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .order-now-btn {
+            background: white;
+            color: #ff8c00;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .order-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Food Categories */
+        .food-categories {
+            margin-bottom: 40px;
+        }
+
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .category-icon i {
+            font-size: 1.8rem;
+            color: #ff8c00;
+        }
+
+        .category-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Top Dishes Section */
+        .top-dishes-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .see-all {
+            color: #ff8c00;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .see-all:hover {
+            text-decoration: underline;
+        }
+
+        .dishes-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dish-image {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .promo-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff8c00;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            color: #333;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .dish-info {
+            padding: 20px;
+        }
+
+        .dish-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .dish-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-name {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #ff8c00;
+            font-size: 1.1rem;
+        }
+
+        .dish-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: #ff8c00;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #e67e00;
+        }
+
+        /* Quick Filters */
+        .filters-section {
+            margin-bottom: 40px;
+        }
+
+        .filters-container {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #fff5e6;
+            border-color: #ff8c00;
+            color: #ff8c00;
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: #ff8c00;
+        }
+
+        /* Filtered Content */
+        .filtered-content {
+            margin-bottom: 50px;
+        }
+
+        .filter-content {
+            display: none;
+        }
+
+        .filter-content.active {
+            display: block;
+        }
+
+        .content-header {
+            margin-bottom: 25px;
+        }
+
+        .content-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .content-header h3 i {
+            color: #ff8c00;
+        }
+
+        .filter-description {
+            color: #666;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .filter-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .item-image {
+            position: relative;
+            height: 200px;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .delivery-badge,
+        .rating-badge,
+        .offer-badge,
+        .veg-badge,
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .offer-badge {
+            background: #ff8c00;
+            color: white;
+        }
+
+        .veg-badge {
+            background: #28a745;
+            color: white;
+        }
+
+        .new-badge {
+            background: #dc3545;
+            color: white;
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .item-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 5px;
+        }
+
+        .new-price {
+            color: #ff8c00;
+            font-weight: 600;
+        }
+
+        /* App Download Section */
+        .app-download {
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .app-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-info h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .app-info p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .app-store-btn,
+        .google-play-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .app-store-btn:hover,
+        .google-play-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .app-store-btn i,
+        .google-play-btn i {
+            font-size: 1.5rem;
+        }
+
+        .store-name {
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .footer-description {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff8c00;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff8c00;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-legal a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-legal a:hover {
+            color: #ff8c00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .categories-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .dishes-container,
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                margin: 20px 0 0;
+                max-width: 100%;
+            }
+            
+            .location-selector {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .app-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .app-info {
+                margin-bottom: 30px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dishes-container,
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-banner {
+                padding: 30px 20px;
+            }
+            
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>FoodieExpress</span>
+                </a>
+                
+                <div class="location-selector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="location-info">
+                        <span class="deliver-to">Deliver to</span>
+                        <span class="current-location">Mumbai, 400001</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for dishes...">
+                </div>
+                
+                <div class="nav-links">
+                    <a href="products.html" class="nav-link">
+                        <i class="fas fa-store"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="signin.html" class="nav-link">
+                        <i class="far fa-user"></i>
+                        <span>Sign In</span>
+                    </a>
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Banner -->
+            <section class="hero-banner">
+                <div class="banner-slide active">
+                    <div class="banner-content">
+                        <h1>Craving something delicious?</h1>
+                        <p>Get your favorite food delivered in under 30 minutes</p>
+                        <button class="order-now-btn" onclick="window.location.href='products.html'">Order Now</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Food Categories -->
+            <section class="food-categories">
+                <h2 class="section-title">What's on your mind?</h2>
+                <div class="categories-container">
+                    <div class="category-card" onclick="window.location.href='products.html?category=pizza'">
+                        <div class="category-icon">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <span class="category-name">Pizza</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=burger'">
+                        <div class="category-icon">
+                            <i class="fas fa-hamburger"></i>
+                        </div>
+                        <span class="category-name">Burgers</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=dessert'">
+                        <div class="category-icon">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <span class="category-name">Desserts</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=coffee'">
+                        <div class="category-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <span class="category-name">Coffee</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=chicken'">
+                        <div class="category-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <span class="category-name">Chicken</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=salad'">
+                        <div class="category-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <span class="category-name">Salads</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html?category=sandwich'">
+                        <div class="category-icon">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <span class="category-name">Sandwiches</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='products.html'">
+                        <div class="category-icon">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                        <span class="category-name">More</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Top Dishes for You -->
+            <section class="top-dishes-section">
+                <div class="section-header">
+                    <h2 class="section-title">Top Dishes for you</h2>
+                    <a href="products.html" class="see-all">See all <i class="fas fa-chevron-right"></i></a>
+                </div>
+                
+                <div class="dishes-container">
+                    <!-- Dish 1 -->
+                    <div class="dish-card">
+                        <div class="dish-image">
+                            <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Margherita Pizza" class="dish-img">
+                            <div class="promo-badge">20% OFF</div>
+                            <div class="rating-badge">
+                                <i class="fas fa-star"></i> 4.8
+                            </div>
+                        </div>
+                        <div class="dish-info">
+                            <h3 class="dish-name">Margherita Pizza</h3>
+                            <div class="dish-meta">
+                                <span class="restaurant-name">Pizza Palace</span>
+                                <span class="price">₹999</span>
+                            </div>
+                            <div class="dish-details">
+                                <span class="cuisine">Italian • Pizza • Veg</span>
+                                <span class="delivery-time"><i class="fas fa-clock"></i> 25-30 min</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addProductToCart(1)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 2 -->
+                    <div class="dish-card">
+                        <div class="dish-image">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Veggie Burger" class="dish-img">
+                            <div class="promo-badge">FREE DELIVERY</div>
+                            <div class="rating-badge">
+                                <i class="fas fa-star"></i> 4.5
+                            </div>
+                        </div>
+                        <div class="dish-info">
+                            <h3 class="dish-name">Garden Veggie Burger</h3>
+                            <div class="dish-meta">
+                                <span class="restaurant-name">Green Bites</span>
+                                <span class="price">₹799</span>
+                            </div>
+                            <div class="dish-details">
+                                <span class="cuisine">American • Vegetarian • Healthy</span>
+                                <span class="delivery-time"><i class="fas fa-clock"></i> 20-25 min</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addProductToCart(2)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 3 -->
+                    <div class="dish-card">
+                        <div class="dish-image">
+                             <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Chocolate Lava Cake" class="dish-img">
+                            <div class="promo-badge">10% OFF</div>
+                            <div class="rating-badge">
+                                <i class="fas fa-star"></i> 4.7
+                            </div>
+                        </div>
+                        <div class="dish-info">
+                            <h3 class="dish-name">Chocolate Lava Cake</h3>
+                            <div class="dish-meta">
+                                <span class="restaurant-name">Sweet Treats Cafe</span>
+                                <span class="price">₹549</span>
+                            </div>
+                            <div class="dish-details">
+                                <span class="cuisine">Dessert • Chocolate • Veg</span>
+                                <span class="delivery-time"><i class="fas fa-clock"></i> 15-20 min</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addProductToCart(3)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dish 4 -->
+                    <div class="dish-card">
+                        <div class="dish-image">
+                            <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                                 alt="Crispy Fried Chicken" class="dish-img">
+                            <div class="promo-badge">30% OFF</div>
+                            <div class="rating-badge">
+                                <i class="fas fa-star"></i> 4.6
+                            </div>
+                        </div>
+                        <div class="dish-info">
+                            <h3 class="dish-name">Crispy Fried Chicken</h3>
+                            <div class="dish-meta">
+                                <span class="restaurant-name">Chicken Express</span>
+                                <span class="price">₹949</span>
+                            </div>
+                            <div class="dish-details">
+                                <span class="cuisine">Fast Food • Chicken • Spicy</span>
+                                <span class="delivery-time"><i class="fas fa-clock"></i> 30-35 min</span>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addProductToCart(4)">
+                                <i class="fas fa-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Filters -->
+            <section class="filters-section">
+                <h2 class="section-title">Quick filters</h2>
+                <div class="filters-container">
+                    <div class="filter-btn active" data-filter="fast-delivery">
+                        <i class="fas fa-bolt"></i>
+                        <span>Fast Delivery</span>
+                    </div>
+                    <div class="filter-btn" data-filter="rating">
+                        <i class="fas fa-star"></i>
+                        <span>Rating 4.0+</span>
+                    </div>
+                    <div class="filter-btn" data-filter="offers">
+                        <i class="fas fa-tag"></i>
+                        <span>Offers</span>
+                    </div>
+                    <div class="filter-btn" data-filter="veg">
+                        <i class="fas fa-leaf"></i>
+                        <span>Pure Veg</span>
+                    </div>
+                    <div class="filter-btn" data-filter="new">
+                        <i class="fas fa-fire"></i>
+                        <span>New on FoodieExpress</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Filtered Content Area -->
+            <section class="filtered-content">
+                <div class="container">
+                    <!-- Fast Delivery Content -->
+                    <div class="filter-content active" id="fast-delivery-content">
+                        <div class="content-header">
+                            <h3><i class="fas fa-bolt"></i> Fast Delivery Items</h3>
+                            <p class="filter-description">Items that will be delivered in under 30 minutes</p>
+                        </div>
+                        <div class="content-grid">
+                            <!-- Item 1 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza">
+                                    <span class="delivery-badge"><i class="fas fa-clock"></i> 20-25 min</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Margherita Pizza</h4>
+                                    <p class="item-desc">Classic Italian pizza with fresh mozzarella</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹999</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(1)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Classic Burger">
+                                    <span class="delivery-badge"><i class="fas fa-clock"></i> 15-20 min</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Classic Burger</h4>
+                                    <p class="item-desc">Juicy beef patty with cheese and veggies</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹799</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.3</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(2)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Garlic Bread">
+                                    <span class="delivery-badge"><i class="fas fa-clock"></i> 25-30 min</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Garlic Bread</h4>
+                                    <p class="item-desc">Freshly baked bread with garlic butter</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹549</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.2</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(7)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- High Rating Content -->
+                    <div class="filter-content" id="rating-content">
+                        <div class="content-header">
+                            <h3><i class="fas fa-star"></i> Top Rated Items (4.0+)</h3>
+                            <p class="filter-description">Our most loved items with highest customer ratings</p>
+                        </div>
+                        <div class="content-grid">
+                            <!-- Item 1 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza">
+                                    <span class="rating-badge"><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Margherita Pizza</h4>
+                                    <p class="item-desc">Classic Italian pizza with fresh mozzarella</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹999</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(1)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chocolate Cake">
+                                    <span class="rating-badge"><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Chocolate Lava Cake</h4>
+                                    <p class="item-desc">Warm chocolate cake with molten center</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹549</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(3)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta">
+                                    <span class="rating-badge"><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Creamy Alfredo Pasta</h4>
+                                    <p class="item-desc">Pasta in rich alfredo sauce with mushrooms</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹1,199</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(9)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Offers Content -->
+                    <div class="filter-content" id="offers-content">
+                        <div class="content-header">
+                            <h3><i class="fas fa-tag"></i> Special Offers & Deals</h3>
+                            <p class="filter-description">Items with special discounts and promotions</p>
+                        </div>
+                        <div class="content-grid">
+                            <!-- Item 1 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta">
+                                    <span class="offer-badge">30% OFF</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Creamy Alfredo Pasta</h4>
+                                    <p class="item-desc">Pasta in rich alfredo sauce with mushrooms</p>
+                                    <div class="item-meta">
+                                        <span class="price old-price">₹1,699</span>
+                                        <span class="price new-price">₹1,199</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(9)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza">
+                                    <span class="offer-badge">BUY 1 GET 1</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Margherita Pizza</h4>
+                                    <p class="item-desc">Classic Italian pizza with fresh mozzarella</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹999</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(1)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Classic Burger">
+                                    <span class="offer-badge">FREE DELIVERY</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Classic Burger</h4>
+                                    <p class="item-desc">Juicy beef patty with cheese and veggies</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹799</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.3</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(2)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pure Veg Content -->
+                    <div class="filter-content" id="veg-content">
+                        <div class="content-header">
+                            <h3><i class="fas fa-leaf"></i> Pure Vegetarian Items</h3>
+                            <p class="filter-description">100% vegetarian items for veg lovers</p>
+                        </div>
+                        <div class="content-grid">
+                            <!-- Item 1 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Caesar Salad">
+                                    <span class="veg-badge">VEG</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Caesar Salad</h4>
+                                    <p class="item-desc">Fresh romaine lettuce with Caesar dressing</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹699</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(6)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza">
+                                    <span class="veg-badge">VEG</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Margherita Pizza</h4>
+                                    <p class="item-desc">Classic Italian pizza with fresh mozzarella</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹999</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(1)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Garlic Bread">
+                                    <span class="veg-badge">VEG</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Garlic Bread</h4>
+                                    <p class="item-desc">Freshly baked bread with garlic butter</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹549</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.2</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(7)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New Items Content -->
+                    <div class="filter-content" id="new-content">
+                        <div class="content-header">
+                            <h3><i class="fas fa-fire"></i> New on FoodieExpress</h3>
+                            <p class="filter-description">Recently added items to our menu</p>
+                        </div>
+                        <div class="content-grid">
+                            <!-- Item 1 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chocolate Cake">
+                                    <span class="new-badge">NEW</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Chocolate Lava Cake</h4>
+                                    <p class="item-desc">Warm chocolate cake with molten center</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹549</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(3)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pasta">
+                                    <span class="new-badge">NEW</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Creamy Alfredo Pasta</h4>
+                                    <p class="item-desc">Pasta in rich alfredo sauce with mushrooms</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹1,199</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(9)">Add to Cart</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="filter-item">
+                                <div class="item-image">
+                                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Caesar Salad">
+                                    <span class="new-badge">NEW</span>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Caesar Salad</h4>
+                                    <p class="item-desc">Fresh romaine lettuce with Caesar dressing</p>
+                                    <div class="item-meta">
+                                        <span class="price">₹699</span>
+                                        <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                                    </div>
+                                    <button class="add-to-cart-btn" onclick="addProductToCart(6)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- App Download Banner -->
+            <section class="app-download">
+                <div class="app-content">
+                    <div class="app-info">
+                        <h2>Get the FoodieExpress App</h2>
+                        <p>Experience the best food delivery with faster ordering and exclusive app-only deals</p>
+                        <div class="app-buttons">
+                            <div class="app-store-btn">
+                                <i class="fab fa-apple"></i>
+                                <div>
+                                    <span>Download on the</span>
+                                    <span class="store-name">App Store</span>
+                                </div>
+                            </div>
+                            <div class="google-play-btn">
+                                <i class="fab fa-google-play"></i>
+                                <div>
+                                    <span>Get it on</span>
+                                    <span class="store-name">Google Play</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>FoodieExpress</span>
+                    </div>
+                    <p class="footer-description">Delivering happiness to your doorstep since 2023.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">For Foodies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Code of Conduct</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Verified Users</a></li>
+                        <li><a href="#">Become a Partner</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">For Restaurants</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Partner with us</a></li>
+                        <li><a href="#">Apps for You</a></li>
+                        <li><a href="#">Add Restaurant</a></li>
+                        <li><a href="#">Business Enquiries</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help & Support</a></li>
+                        <li><a href="#">Partner with us</a></li>
+                        <li><a href="#">Ride with us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2023 FoodieExpress. All rights reserved.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  
+<script src="js/cart.js"></script>      <!-- For cart functions -->
+<script src="js/auth.js"></script>      <!-- For user session -->
+<script src="js/ui-filters.js"></script> <!-- For filter buttons -->
+<script src="js/modals.js"></script>    <!-- ← ADD THIS for Add to Cart buttons -->
+<script src="js/main.js"></script>      <!-- General initialization -->
+
+   
+</body>
+</html>
